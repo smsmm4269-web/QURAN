@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📗 خِتمة القرآن الكريم</title>
+</head>
+<body>
+    <h1>📗  خِتمة القرآن الكريم </h1>
+    <br>
+    <br>
+    <br>
+  
+    <img src="https://up6.cc/wd/wp-content/uploads/images-5-1.jpeg"  style="width: 200px; height: 200px; border-radius: 50%;">
+    
+       <br>
+    <br>
+    <br>
+     <br>
+    <br>
+    <br>
+    <div class="input">
+        <input type="text" placeholder="? عاوز تختم في كام يوم" id="w1">
+        <br>
+    <br>
+     <br>
+    
+    <button onclick="split()">تقسيم</button>
+    </div>
+       <br>
+    <br>
+    <br>
+     <br>
+    <br>
+    <br>
+    <p id="result"></p>
+    <div id="loading" class="loading" style="display:none;">
+    <div class="spinner"></div>
+    <p>loading...</p>
+</div>
+
+</body>
+<style>
+*{
+    box-sizing: border-box;
+}
+
+body{
+    background-color: rgb(0, 0, 29);
+    text-align: center;
+    margin: 0;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+}
+
+h1{
+    color: gold;
+    font-size: 28px;
+}
+
+img{
+    max-width: 100%;
+}
+
+.input{
+    background-color: black;
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+    padding: 40px 20px;
+    border-radius: 25px;
+}
+
+#w1{
+    width: 100%;
+    max-width: 350px;
+    padding: 15px;
+    border-radius: 25px;
+    background-color: rgb(0, 37, 3);
+    color: white;
+    border: none;
+    font-size: 16px;
+    text-align: center;
+}
+
+button{
+    background-color: rgb(5, 221, 5);
+    padding: 15px 25px;
+    border-radius: 20px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+button:hover{
+    background-color: gold;
+}
+
+p{
+    color: aliceblue;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.loading{
+    margin-top: 20px;
+    color: white;
+}
+
+.spinner{
+    width: 40px;
+    height: 40px;
+    border: 5px solid #ccc;
+    border-top: 5px solid gold;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: auto;
+}
+
+@keyframes spin{
+    0%{ transform: rotate(0deg); }
+    100%{ transform: rotate(360deg); }
+}
+
+/* 📱 موبايل */
+@media (max-width: 600px){
+    h1{
+        font-size: 22px;
+    }
+
+    .input{
+        padding: 30px 15px;
+    }
+
+    button{
+        width: 100%;
+    }
+
+    p{
+        font-size: 14px;
+    }
+}
+
+/* 📲 تابلت */
+@media (min-width: 601px) and (max-width: 992px){
+    .input{
+        max-width: 600px;
+    }
+}
+</style>
+
+
+<script>
+function split(){
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("loading").style.display = "block";
+
+    setTimeout(function(){
+
+        var value = document.getElementById("w1").value.trim();
+        var days = parseIntDays(value);
+
+        if (!days) {
+            end("❌ إدخال غير صحيح");
+            return;
+        }
+
+        if (days < 1 || days > 1465) {
+            end("❌ عدد الأيام من 1 إلى 1465");
+            return;
+        }
+
+        var totalRub3 = 240;
+        var rub3PerDay = Math.floor(totalRub3 / days);
+        if (rub3PerDay < 1) rub3PerDay = 1;
+
+        var rest = totalRub3 - (rub3PerDay * days);
+
+        var html = "📗 <b>جدول ختمة القرآن</b><br><br>";
+
+        for (var day = 1; day <= days; day++) {
+
+            var todayRub3 = rub3PerDay;
+            if (rest > 0) {
+                todayRub3++;
+                rest--;
+            }
+
+            var perTime = Math.floor(todayRub3 / 6);
+            if (perTime < 1) perTime = 1;
+
+            html += "<hr>🗓️ <b>اليوم " + day + "</b><br>";
+            html += "📖 مجموع اليوم: <b>" + todayRub3 + "</b> ربع<br><br>";
+
+            html += "🕌 الفجر: " + perTime + " ربع<br>";
+            html += "🕌 الظهر: " + perTime + " ربع<br>";
+            html += "🕌 العصر: " + perTime + " ربع<br>";
+            html += "🕌 المغرب: " + perTime + " ربع<br>";
+            html += "🕌 العشاء: " + perTime + " ربع<br>";
+            html += "🌙 قبل السحور: " + perTime + " ربع<br>";
+        }
+
+        end(html);
+
+    }, 1000);
+}
+
+function parseIntDays(value){
+    if (!isNaN(value) && value !== "") return parseInt(value);
+
+    if (value === "شهر") return 30;
+    if (value === "شهرين") return 60;
+    if (value === "3 شهور" || value === "ثلاث شهور") return 90;
+    if(value==="4 شهور") return 120;
+    if(value==="5 شهور") return 150;
+    if (value === "6 شهور") return 180;
+    if(value==="7 شهور") return 210;
+    if(value==="8 شهور") return 240;
+    if(value==="9 شهور") return 270;
+    if(value==="10 شهور") return 300;
+    if (value === "سنة") return 365;
+    
+    return null;
+}
+
+function end(msg){
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("result").innerHTML = msg;
+}
+</script>
+
+
+
+</html>
